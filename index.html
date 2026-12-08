@@ -1,83 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zero to Tech</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="container">
-    <header class="header">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-name">Zero to Tech</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zero to Tech · 个人主页</title>
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <link rel="stylesheet" href="css/cards.css" />
+    <link rel="stylesheet" href="css/lab.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="page-shell">
+        <main class="page-content">
+          <section class="dashboard-grid">
+
+            <!-- ↓↓↓ 顶部 hero：品牌 + 导航 + 大标题 + 副标题 ↓↓↓ -->
+            <!-- 这一整块在 text-lab.html 里几乎一字不差地又抄了一遍 -->
+            <article class="hero-stage panel-full">
+              <div class="hero-topline">
+                <p class="brand-eyebrow">zero to tech</p>
+                <nav class="inline-links hero-nav">
+                  <a class="nav-link" href="index.html">个人主页</a>
+                  <a class="nav-link" href="text-lab.html">文字实验室</a>
+                </nav>
+              </div>
+              <div class="hero-copy">
+                <h1 class="hero-display">关于我</h1>
+                <p class="hero-subtitle">项目，创意，灵感，心得，我的作品</p>
+              </div>
+            </article>
+            <!-- ↑↑↑ hero 结束 ↑↑↑ -->
+
+            <article class="panel panel-full featured-work-panel card">
+              <p class="section-kicker">作品</p>
+              <p class="featured-title">文字实验室</p>
+              <p class="featured-copy">拼音和情绪，挖掘中文里的细节</p>
+              <a class="featured-link" href="text-lab.html">
+                <span class="featured-link-label">打开作品</span>
+                <span class="arrow">›</span>
+              </a>
+            </article>
+
+            <article class="panel panel-full identity-panel card">
+              <div class="identity-item">
+                <p class="section-kicker">座右铭</p>
+                <p class="identity-value identity-quote">已识乾坤大，尤怜草木青</p>
+              </div>
+              <div class="identity-item">
+                <p class="section-kicker">正在学习</p>
+                <p class="identity-value">零到全栈</p>
+              </div>
+            </article>
+
+          </section>
+        </main>
       </div>
-      <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="切换主题">
-        切换主题
-      </button>
-    </header>
+    </div>
 
-    <main>
-      <section class="hero">
-        <span class="badge" id="version-badge">v1.0.0</span>
-        <h1>从零开始，搭建你的技术主页</h1>
-        <p class="subtitle">
-          这是一个轻量、零依赖的纯静态网页。你可以直接修改这里的版本号或文字，练习本地 Git 提交、推送到 GitHub，再同步部署到服务器。
-        </p>
-        <div class="actions">
-          <button id="ping-btn" class="btn btn-primary" type="button">
-            点击测试交互（<span id="click-count">0</span>）
-          </button>
-          <a class="btn btn-secondary" href="https://github.com/DJianC/zero-to-tech" target="_blank" rel="noopener noreferrer">
-            查看 GitHub 仓库
-          </a>
-        </div>
-      </section>
-
-      <section class="grid" aria-label="运行状态">
-        <article class="card">
-          <h2>当前访问环境</h2>
-          <p class="metric" id="env-info">检测中...</p>
-          <p class="hint">部署到服务器后，这里会显示你的服务器域名或 IP</p>
-        </article>
-        <article class="card">
-          <h2>页面加载时间</h2>
-          <p class="metric" id="load-time">--:--:--</p>
-          <p class="hint">刷新页面即可确认最新静态资源已生效</p>
-        </article>
-      </section>
-
-      <section class="card checklist-card" aria-label="部署练习清单">
-        <h2>Git 与部署练习清单</h2>
-        <ul class="checklist" id="checklist">
-          <li>
-            <label>
-              <input type="checkbox" data-step="commit">
-              <span><strong>本地提交：</strong>执行 <code>git add .</code> 与 <code>git commit -m "..."</code></span>
-            </label>
-          </li>
-          <li>
-            <label>
-              <input type="checkbox" data-step="push">
-              <span><strong>推送远程：</strong>执行 <code>git push -u origin master</code></span>
-            </label>
-          </li>
-          <li>
-            <label>
-              <input type="checkbox" data-step="deploy">
-              <span><strong>同步服务器：</strong>在服务器目录执行 <code>git clone</code> 或 <code>git pull</code></span>
-            </label>
-          </li>
-        </ul>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p>Zero to Tech &middot; 静态网页部署练习项目</p>
-    </footer>
-  </div>
-
-  <script src="script.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@4.1.4/lib/anime.iife.min.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/score.js"></script>
+    <script src="js/nav.js"></script>
+  </body>
 </html>
